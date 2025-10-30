@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOR & WHILE</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input, button {
+            margin: 10px 0;
+            padding: 8px;
+        }
+        #resultadoFOR, #resultadowhile {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <h2>CICLO FOR</h2>
+        <h3>TABLA DE MULTIPLICAR</h3>
+        <input type="number" id="numeroFOR" placeholder="Ingrese un número">
+        <button onclick="generarTabla()">Generar Tabla</button>
+        <div id="resultadoFOR"></div>
+    </section>
+
+    <br />
+
+    <section class="section-css">
+        <h2>Contador Regresivo</h2>
+        <h4>Ciclo While</h4> 
+        <input type="number" id="numeroWHILE" placeholder="Ingrese un número">
+        <button onclick="contador()">Iniciar cuenta</button>
+        <div id="resultadowhile"></div>
+    </section>
+
+    <script>
+        function generarTabla() {
+            const numero = parseFloat(document.getElementById("numeroFOR").value);
+            const resultado = document.getElementById("resultadoFOR");
+            resultado.innerHTML = "";
+
+            if (!isNaN(numero)) {
+                let salida = "";
+                for (let i = 1; i <= 10; i++) {
+                    salida += `${numero} x ${i} = ${numero * i}<br>`;
+                }
+                resultado.innerHTML = salida;
+            } else {
+                resultado.innerHTML = "Por favor, ingrese un número válido.";
+            }
+        }
+
+        function contador() {
+            let numero = parseInt(document.getElementById("numeroWHILE").value);
+            const resultado = document.getElementById("resultadowhile");
+            resultado.innerHTML = "";
+
+            if (!isNaN(numero) && numero > 0) {
+                let salida = "";
+                while (numero >= 0) {
+                    salida += `${numero}<br>`;
+                    numero--;
+                }
+                resultado.innerHTML = salida;
+            } else {
+                resultado.innerHTML = "Por favor, ingrese un número válido mayor que 0.";
+            }
+        }
+    </script>
+</body>
+</html>

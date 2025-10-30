@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOR y WHILE</title>
+    <style>
+        .section-css{
+            padding: 20px;
+            background-color: aquamarine;
+            margin-bottom: 20px;
+            padding-left: 50%;
+
+        }
+    </style>
+    <script>
+        function tablaMultiplicar() {
+           console.log("funcionando");
+           let numero = parseInt(document.getElementById("numeroFOR").value);
+           let resultado = "<b> Tabla del " + numero + "</b><br>";
+           for (let i = 1; i <= 10; i++) {
+               resultado += numero + " x " + i + " = " + (numero * i) + "<br>";
+<!-- tambien puedo colocar lo siguiente --- salida = salida +  " x " + i + " = " + (numero * i) + "<br>";-->
+
+           }
+           document.getElementById("resultadoFOR").innerHTML = resultado;
+        }
+
+    </script>
+
+</head>
+<body>
+    <section class="section-css">
+        <h2>Ciclo FOR</h2>
+        <h3>Tabla de multiplicar</h3>
+        <input type="number" id="numeroFOR" placeholder="Ingrese un número">
+        <button ondblclick="tablaMultiplicar()">Generar Tabla</button>
+        <div id="resultadoFOR"></div>
+                   
+    </section>
+    <br />
+    <section class="section-css">
+        
+
+
+
+    </section> 
+    
+
+
+</body>
+</html>
